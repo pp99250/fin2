@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stock Quality Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Personal stock analysis tool</p>
+        <h1>Stock Quality Analyzer</h1>
+        <p class="subtitle">
+          Enter a US stock ticker to score revenue, EPS, cash flow, margins, debt, retained earnings and buybacks.
+        </p>
+      </div>
+
+      <form id="tickerForm" class="search-card">
+        <label for="tickerInput">Ticker symbol</label>
+        <div class="search-row">
+          <input id="tickerInput" name="ticker" type="text" placeholder="AAPL" autocomplete="off" maxlength="12" required />
+          <button type="submit">Analyze</button>
+        </div>
+        <p class="hint">Examples: AAPL, MSFT, META, NFLX</p>
+      </form>
+    </section>
+
+    <section id="statusBox" class="status-box hidden"></section>
+
+    <section id="resultSection" class="hidden">
+      <div class="summary-grid">
+        <div class="score-card">
+          <p class="label">Total score</p>
+          <div class="score-line">
+            <span id="totalScore">-</span>
+            <span id="maxScore">/ -</span>
+          </div>
+          <p id="scoreInterpretation" class="score-note"></p>
+        </div>
+
+        <div class="mini-card">
+          <p class="label">Ticker</p>
+          <h2 id="tickerTitle">-</h2>
+          <p id="lastUpdated" class="muted"></p>
+        </div>
+
+        <div class="mini-card">
+          <p class="label">Data sources</p>
+          <div class="source-pills">
+            <a id="stockSource" href="#" target="_blank" rel="noopener">StockAnalysis</a>
+            <a id="secSource" href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" target="_blank" rel="noopener">SEC</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <h2>Score breakdown</h2>
+        <button id="copyButton" class="secondary-button" type="button">Copy summary</button>
+      </div>
+
+      <div id="metricsGrid" class="metrics-grid"></div>
+
+      <details class="debug-panel">
+        <summary>Show technical notes</summary>
+        <pre id="debugOutput"></pre>
+      </details>
+    </section>
+
+    <footer>
+      <p>This is a personal research tool, not financial advice. Always verify figures before making investment decisions.</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
